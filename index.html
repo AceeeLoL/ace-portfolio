@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ace@acedev:~</title>
+  <meta name="description" content="Ace Losa — Developer portfolio. Interactive neofetch CLI & pixel dinosaur." />
+  <meta name="theme-color" content="#0f1117" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="ace@acedev:~ — Developer Portfolio" />
+  <meta property="og:description" content="CS student. Explore projects, skills, and contact info via an interactive neofetch CLI." />
+
+  <!-- Inline SVG Pixel-Dino Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230f1117'/%3E%3Cpath fill='%233fb950' d='M8 2h5v1h1v3H9v1h4v1H8v1h3v1h-1v1H9v2H7v1H6v-2H5v2H4v-3H3v-1H2V8h1v1h2V8h1V6h1V3h1V2zm2 1v1h1V3h-1z'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+  <script defer src="js/data.js"></script>
+  <script defer src="js/dino.js"></script>
+  <script defer src="js/terminal.js"></script>
+</head>
+<body>
+  <div class="window">
+    <header class="titlebar">
+      <div class="dots" aria-hidden="true">
+        <span class="dot red"></span>
+        <span class="dot yellow"></span>
+        <span class="dot green"></span>
+      </div>
+      <span class="titlebar-text">ace@acedev: ~</span>
+      <span class="titlebar-spacer"></span>
+    </header>
+
+    <main class="terminal" id="terminal">
+      <div id="history"></div>
+
+      <div class="input-row">
+        <span class="p-user">visitor</span><span class="p-sep">@</span><span class="p-path" id="prompt-host">dinodev</span><span class="p-sep">:~$</span>
+        <div class="input-wrap">
+          <span id="ghost-hint" aria-hidden="true"></span>
+          <input
+            id="cmd-input"
+            type="text"
+            autocomplete="off"
+            spellcheck="false"
+            autofocus
+            aria-label="Terminal input"
+          />
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
