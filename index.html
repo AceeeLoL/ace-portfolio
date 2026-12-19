@@ -1,59 +1,208 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark" data-active-chapter="hero">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ace@acedev:~</title>
-  <meta name="description" content="Ace Losa — Developer portfolio. Interactive neofetch CLI & pixel dinosaur." />
-  <meta name="theme-color" content="#0f1117" />
+  <title>Ace Losa — Data Engineering &amp; Software Developer</title>
+  <meta name="description" content="Luigi Ace A. Losa — 3rd-year Computer Science student in Naga City, Philippines focused on data engineering and software development." />
+  <meta name="theme-color" content="#0a0b0a" />
 
-  <!-- Open Graph -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="ace@acedev:~ — Developer Portfolio" />
-  <meta property="og:description" content="CS student. Explore projects, skills, and contact info via an interactive neofetch CLI." />
+  <meta property="og:title" content="Ace Losa — Data Engineering &amp; Software Developer" />
+  <meta property="og:description" content="3rd-year CS student at Ateneo de Naga University. Building data pipelines, scrapers, and systems tools." />
 
-  <!-- Inline SVG Pixel-Dino Favicon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230f1117'/%3E%3Cpath fill='%233fb950' d='M8 2h5v1h1v3H9v1h4v1H8v1h3v1h-1v1H9v2H7v1H6v-2H5v2H4v-3H3v-1H2V8h1v1h2V8h1V6h1V3h1V2zm2 1v1h1V3h-1z'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230a0b0a'/%3E%3Cpath fill='%237ce362' d='M8 2h5v1h1v3H9v1h4v1H8v1h3v1h-1v1H9v2H7v1H6v-2H5v2H4v-3H3v-1H2V8h1v1h2V8h1V6h1V3h1V2zm2 1v1h1V3h-1z'/%3E%3C/svg%3E" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Mona+Sans:ital,wdth,wght@0,75..125,200..800;1,75..125,200..800&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="css/style.css" />
-  <script defer src="js/data.js"></script>
-  <script defer src="js/dino.js"></script>
-  <script defer src="js/terminal.js"></script>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("ace-theme");
+        if (saved === "light") document.documentElement.classList.remove("dark");
+        else document.documentElement.classList.add("dark");
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
-  <div class="window">
-    <header class="titlebar">
-      <div class="dots" aria-hidden="true">
-        <span class="dot red"></span>
-        <span class="dot yellow"></span>
-        <span class="dot green"></span>
-      </div>
-      <span class="titlebar-text">ace@acedev: ~</span>
-      <span class="titlebar-spacer"></span>
-    </header>
+  <!-- Unified high-density living canvas:
+       Poster T-Rex (+ mouth-to-stream pulse) -> 3D Token Funnel -> Flow Channels -> 3D Orbital Rings -> 3D DB Cylinder -> World Signal Map -->
+  <canvas id="pipeline-canvas" class="pl-canvas" aria-hidden="true"></canvas>
+  <div class="pl-grain" aria-hidden="true"></div>
+  <div class="pl-map-tooltip" id="map-tooltip" hidden></div>
 
-    <main class="terminal" id="terminal">
-      <div id="history"></div>
+  <!-- Minimal Floating Navigation -->
+  <header class="pl-nav">
+    <div class="pl-nav-left">
+      <a href="#top" class="pl-brand" aria-label="Ace Losa home">
+        <span class="pl-status-dot" aria-hidden="true"></span>
+        <span>acelosa.dev</span>
+      </a>
+      <span class="pl-chapter-pill pl-mono" id="chapter-indicator" aria-live="polite">Builder</span>
+    </div>
 
-      <div class="input-row">
-        <span class="p-user">visitor</span><span class="p-sep">@</span><span class="p-path" id="prompt-host">dinodev</span><span class="p-sep">:~$</span>
-        <div class="input-wrap">
-          <span id="ghost-hint" aria-hidden="true"></span>
-          <input
-            id="cmd-input"
-            type="text"
-            autocomplete="off"
-            spellcheck="false"
-            autofocus
-            aria-label="Terminal input"
-          />
+    <nav class="pl-pill-nav" aria-label="Primary navigation">
+      <a href="#about" class="pl-nav-link">Input</a>
+      <a href="#pipeline" class="pl-nav-link">Approach</a>
+      <a href="#work" class="pl-nav-link">Projects</a>
+      <a href="#stack" class="pl-nav-link">Stack</a>
+      <a href="#map" class="pl-nav-link">Map</a>
+    </nav>
+
+    <div class="pl-nav-controls">
+      <button id="cli-toggle" class="pl-icon-btn" type="button" aria-label="Open terminal shortcut (~)" title="Open CLI (~)">
+        <span class="pl-tilde" aria-hidden="true">&gt;_</span>
+      </button>
+      <button id="pause-toggle" class="pl-icon-btn" type="button" aria-pressed="false" aria-label="Pause animations" title="Pause animations">
+        <svg class="icon-pause" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="8" y1="5" x2="8" y2="19"></line>
+          <line x1="16" y1="5" x2="16" y2="19"></line>
+        </svg>
+        <svg class="icon-play" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
+          <path d="M8 5.5v13l11-6.5-11-6.5z"></path>
+        </svg>
+      </button>
+      <button id="theme-toggle" class="pl-icon-btn" type="button" aria-label="Switch color theme" title="Switch theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="top" class="pl-main">
+    <!-- 1. HERO: Full-Bleed Poster T-Rex + Quiet Bottom-Edge Identity -->
+    <section class="pl-chapter pl-ch-hero" data-chapter="hero" data-label="Builder" aria-label="Introduction">
+      <div class="pl-inner pl-poster-bottom">
+        <div class="pl-poster-left">
+          <h1 class="pl-poster-title pl-luminous" id="hero-title">Luigi Ace Losa</h1>
+          <p class="pl-poster-sub">
+            CS student in Naga City building data pipelines, scrapers, and systems tools in Python, C, C++, and SQL.
+          </p>
+        </div>
+        <div class="pl-poster-actions">
+          <a href="#work" class="pl-btn pl-btn-primary">See projects</a>
+          <a href="#map" class="pl-btn pl-btn-ghost">Signal map</a>
         </div>
       </div>
-    </main>
+    </section>
+
+    <!-- 2. RAW INPUT: Oversized Statement LEFT | 3D Token Funnel RIGHT -->
+    <section class="pl-chapter pl-ch-input" id="about" data-chapter="input" data-label="Raw input" aria-labelledby="about-heading">
+      <div class="pl-inner pl-split-left">
+        <div class="pl-copy-col">
+          <h2 class="pl-mega-title" id="about-heading">Every system<br />starts messy.</h2>
+          <p class="pl-body pl-input-lead">
+            I study Computer Science at Ateneo de Naga University and focus on the plumbing behind software—catching scattered events from APIs, scrapers, or sockets and shaping them into clean, queryable data.
+          </p>
+          <p class="pl-plain-meta pl-mono">Ateneo de Naga University · Open to internships</p>
+        </div>
+        <div class="pl-stage-slot" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- 3. APPROACH: Full-Width Rolling Dotted Waves + One Bold Principle -->
+    <section class="pl-chapter pl-ch-pipeline" id="pipeline" data-chapter="pipeline" data-label="Approach" aria-labelledby="pipeline-heading">
+      <div class="pl-inner pl-stack-bottom">
+        <div class="pl-stage-top-spacer pl-wave-spacer" aria-hidden="true"></div>
+        <div class="pl-wave-statement">
+          <h2 class="pl-wave-quote" id="pipeline-heading">Simple schemas beat clever scripts.</h2>
+          <p class="pl-wave-sub">
+            I prefer clear types, small testable steps, and pipelines that stay easy to read months after writing them.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PROJECTS: 3D Orbital Rings LEFT | Interactive Curved Arc List RIGHT -->
+    <section class="pl-chapter pl-ch-work" id="work" data-chapter="work" data-label="Projects" aria-labelledby="work-heading">
+      <div class="pl-inner pl-split-right">
+        <div class="pl-stage-slot" aria-hidden="true"></div>
+        <div class="pl-copy-col pl-arc-col">
+          <h2 class="pl-h2" id="work-heading">Selected projects.</h2>
+          <p class="pl-body">Hover to brighten its orbital ring and inspect its flow.</p>
+          <div class="pl-arc-list" id="projects-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. CORE STACK: Annotated Database Cutaway (Leader Lines -> 3D DB Cylinder) -->
+    <section class="pl-chapter pl-ch-stack" id="stack" data-chapter="stack" data-label="Stack" aria-labelledby="stack-heading">
+      <div class="pl-inner pl-split-left pl-stack-cutaway">
+        <div class="pl-copy-col">
+          <h2 class="pl-h2" id="stack-heading">Core stack.</h2>
+          <p class="pl-body">Hover a layer to lock and highlight its tier inside the database cylinder.</p>
+          <div class="pl-layer-ledger" id="stack-grid"></div>
+        </div>
+        <div class="pl-stage-slot" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- 6. SIGNAL MAP: Quiet Monolith Finale + Live Route Captions -->
+    <section class="pl-chapter pl-ch-map" id="map" data-chapter="map" data-label="Signal map" aria-labelledby="map-heading">
+      <div class="pl-inner pl-stack-bottom pl-map-layout">
+        <div class="pl-map-top-bar">
+          <div>
+            <h2 class="pl-h2 pl-h2-sm" id="map-heading">Signal map.</h2>
+            <span class="pl-mono pl-muted-text" id="map-status">Hover any city · simulated routes</span>
+          </div>
+          <div class="pl-route-feed pl-mono" id="route-feed" aria-live="polite">
+            <span class="pl-route-dot" aria-hidden="true"></span>
+            <span id="route-caption">Naga → Tokyo</span>
+          </div>
+        </div>
+
+        <div class="pl-map-window" id="signal-map-zone" aria-label="Interactive dotted world signal map anchored at Naga City, Philippines"></div>
+
+        <div class="pl-map-footer-group">
+          <div class="pl-contact-strip">
+            <div class="pl-contact-left">
+              <h3 class="pl-contact-title">Open to internship opportunities.</h3>
+              <p class="pl-mono pl-muted-text" id="naga-clock">Loading Naga City time…</p>
+            </div>
+            <div class="pl-contact-links">
+              <a href="mailto:luigiaceazul.losa@gmail.com" class="pl-btn pl-btn-primary">Email me</a>
+              <a href="https://github.com/AceeeLoL" target="_blank" rel="noopener noreferrer" class="pl-btn pl-btn-ghost">GitHub ↗</a>
+              <a href="https://www.linkedin.com/in/luigi-ace-losa/" target="_blank" rel="noopener noreferrer" class="pl-btn pl-btn-ghost">LinkedIn ↗</a>
+            </div>
+          </div>
+
+          <footer class="pl-footer">
+            <span class="pl-mono">© <span id="year-now">2026</span> Luigi Ace A. Losa · luigiaceazul.losa@gmail.com</span>
+            <button type="button" class="pl-back-top" id="back-to-top">Back to top ↑</button>
+          </footer>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Optional CLI modal (~ shortcut) -->
+  <div class="pl-cli-backdrop" id="cli-backdrop" hidden>
+    <div class="pl-cli" role="dialog" aria-modal="true" aria-labelledby="cli-title">
+      <div class="pl-cli-bar">
+        <span class="pl-cli-title" id="cli-title">ace@acelosa.dev: ~</span>
+        <button type="button" class="pl-cli-close" id="cli-close" aria-label="Close terminal">Esc</button>
+      </div>
+      <div class="pl-cli-body" id="cli-output"></div>
+      <form class="pl-cli-form" id="cli-form" autocomplete="off">
+        <span class="pl-cli-prompt">visitor@acelosa:~$</span>
+        <input id="cli-input" type="text" spellcheck="false" aria-label="Terminal command input" placeholder="type help" />
+      </form>
+    </div>
   </div>
+
+  <script defer src="js/data.js"></script>
+  <script defer src="js/dino.js"></script>
+  <script defer src="js/trex-points.js"></script>
+  <script defer src="js/pipeline-canvas.js"></script>
+  <script defer src="js/app.js"></script>
 </body>
 </html>
