@@ -11,7 +11,7 @@
   const trexAspect = typeof window.TREX_ASPECT === "number" ? window.TREX_ASPECT : 0.4482;
 
   const isMobileInit = window.innerWidth < 768;
-  const COUNT = isMobileInit ? 780 : 1480;
+  const COUNT = isMobileInit ? 1180 : 2400;
 
   let width = window.innerWidth;
   let height = window.innerHeight;
@@ -171,12 +171,13 @@
         const isGround = ny > trexAspect - 0.025;
         const isJaw = nx > 0.87 && ny < 0.24;
         const isEyeZone = nx > 0.835 && nx < 0.875 && ny > 0.04 && ny < 0.085;
+        const isBackRidge = nx > 0.2 && nx < 0.8 && ny < 0.17;
         const echoX = isOutline ? 0 : Math.sin(i * 1.7) * 6.5;
         const echoY = isOutline ? 0 : Math.cos(i * 2.1) * 6.5;
         return {
           x: originX + nx * boxW + echoX,
           y: originY + ny * boxW + echoY,
-          accent: isJaw || isEyeZone || (isGround && i % 2 === 0),
+          accent: isJaw || isEyeZone || isBackRidge || (isGround && i % 2 === 0),
           eye: isEyeZone,
           dim: !isOutline,
           size: isEyeZone ? 2.7 : isGround ? 1.6 : isOutline ? 2.05 : 1.18,
@@ -221,10 +222,11 @@
     if (chapIdx === 1) {
       const cx = isMobile ? width * 0.5 : width * 0.72;
       const cy = isMobile ? height * 0.22 : height * 0.53;
-      const level = (p.v + t * 0.08) % 1;
+      const level = p.v;
+      const flow = (level - t * 0.12 + 1) % 1;
       const isCore = i % 5 === 0;
       const radius = (isCore ? 22 : (isMobile ? 108 : 210)) * (1 - level * 0.78) + 10;
-      const angle = p.theta + t * (0.55 + level * 1.15);
+      const angle = p.theta + level * Math.PI * 1.4 + t * 0.32;
       const y3d = (level - 0.5) * (isMobile ? 175 : 335);
       const x3d = Math.cos(angle) * radius;
       const z3d = Math.sin(angle) * radius;
@@ -232,7 +234,7 @@
       return {
         x: cx + x3d * persp,
         y: cy + y3d * persp,
-        accent: (level < 0.08 && i % 2 === 0) || (level > 0.78 && i % 3 === 0),
+        accent: (flow < 0.08 && i % 2 === 0) || (flow > 0.78 && i % 3 === 0),
         eye: false,
         dim: z3d < 0,
         size: (isCore ? 2.1 : 1.55 + (1 - level) * 0.65) * persp,
@@ -250,10 +252,13 @@
       const v = (r / Math.max(1, rows - 1)) * 2 - 1; // -1..1 depth
       const waveA = Math.sin(u * 4.2 + t * 1.15 + v * 1.4);
       const waveB = Math.cos(v * 3.1 - t * 0.85 + u * 1.6);
-      const elevation = (waveA * 0.6 + waveB * 0.4);
+      const waveC = Math.sin(u * 2.1 - v * 2.6 + t * 0.72);
+      const elevation = waveA * 0.48 + waveB * 0.34 + waveC * 0.18;
       const x3d = u * (isMobile ? width * 0.48 : Math.min(width * 0.48, 680));
       const z3d = v * (isMobile ? 140 : 210);
-      const y3d = elevation * (isMobile ? 32 : 52) + v * (isMobile ? 38 : 68);
+      // Keep a broad depth ribbon underneath the rolling crests so phase
+      // cancellation between the animated waves cannot flatten the field.
+      const y3d = elevation * (isMobile ? 40 : 60) + v * (isMobile ? 52 : 84);
       const persp = 580 / (580 + z3d);
       const isCrest = elevation > 0.56;
       return {
@@ -694,7 +699,7 @@
       }
 
       ctx.beginPath();
-      ctx.arc(p.x, p.y, isEye ? 2.6 : Math.max(0.95, size), 0, Math.PI * 2);
+      ctx.arc(p.x, p.y, isEye ? 2.2 : Math.max(0.62, size * 0.84), 0, Math.PI * 2);
       ctx.fill();
     }
 

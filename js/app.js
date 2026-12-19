@@ -92,7 +92,11 @@
   // 5. Chapter tracking -> subtle background tint shifts + live chapter pill + active nav
   const chapterEls = $$("[data-chapter]");
   const chapterIndicator = $("#chapter-indicator");
+  const pillNav = $(".pl-pill-nav");
+  const navTraceFill = $("#nav-trace-fill");
+  const navTraceNode = $("#nav-trace-node");
   const navLinks = $$(".pl-pill-nav .pl-nav-link");
+  let lastActiveNavLink = null;
 
   function updateChapterUI() {
     const mid = window.innerHeight * 0.45;
@@ -110,9 +114,30 @@
         chapterIndicator.textContent = label;
       }
       const activeId = activeEl.id || "";
+      let activeNavLink = null;
       navLinks.forEach((a) => {
-        a.classList.toggle("is-active", (a.getAttribute("href") || "").replace("#", "") === activeId);
+        const isActive = (a.getAttribute("href") || "").replace("#", "") === activeId;
+        a.classList.toggle("is-active", isActive);
+        if (isActive) activeNavLink = a;
       });
+      if (pillNav && activeNavLink) {
+        if (activeNavLink !== lastActiveNavLink && window.innerWidth <= 820) {
+          const navRect = pillNav.getBoundingClientRect();
+          const linkRect = activeNavLink.getBoundingClientRect();
+          const visibleLeft = navRect.left + pillNav.clientLeft;
+          const visibleRight = visibleLeft + pillNav.clientWidth;
+          if (linkRect.left < visibleLeft) pillNav.scrollLeft += linkRect.left - visibleLeft;
+          else if (linkRect.right > visibleRight) pillNav.scrollLeft += linkRect.right - visibleRight;
+        }
+        lastActiveNavLink = activeNavLink;
+        const navRect = pillNav.getBoundingClientRect();
+        const linkRect = activeNavLink.getBoundingClientRect();
+        const trackStart = 14;
+        const trackEnd = Math.max(trackStart, pillNav.clientWidth - 14);
+        const markerX = Math.min(trackEnd, Math.max(trackStart, linkRect.left - navRect.left + linkRect.width * 0.5));
+        if (navTraceFill) navTraceFill.style.width = `${markerX - trackStart}px`;
+        if (navTraceNode) navTraceNode.style.left = `${markerX}px`;
+      }
     }
   }
   window.addEventListener("scroll", updateChapterUI, { passive: true });
